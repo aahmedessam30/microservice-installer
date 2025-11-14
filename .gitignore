@@ -1,0 +1,14 @@
+/vendor/
+/node_modules/
+composer.lock
+.phpunit.result.cache
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local
+.env.*.local
+/storage/
+/bootstrap/cache/

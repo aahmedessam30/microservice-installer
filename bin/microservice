@@ -1,0 +1,44 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/**
+ * Microservice Installer CLI
+ * 
+ * This executable bootstraps the microservice installer application.
+ * It locates the Composer autoloader and runs the installer.
+ */
+
+// Attempt to find the Composer autoloader
+$autoloadPaths = [
+    __DIR__ . '/../vendor/autoload.php',           // Development installation
+    __DIR__ . '/../../../autoload.php',            // Global Composer installation
+];
+
+$autoloaderFound = false;
+
+foreach ($autoloadPaths as $autoloadPath) {
+    if (file_exists($autoloadPath)) {
+        require_once $autoloadPath;
+        $autoloaderFound = true;
+        break;
+    }
+}
+
+if (!$autoloaderFound) {
+    fwrite(
+        STDERR,
+        'Error: Composer autoloader not found.' . PHP_EOL .
+            'Please run: composer install' . PHP_EOL
+    );
+    exit(1);
+}
+
+use AhmedEssam\MicroserviceInstaller\MicroserviceInstaller;
+
+// Run the installer application
+$installer = new MicroserviceInstaller();
+$exitCode = $installer->run();
+
+exit($exitCode);
